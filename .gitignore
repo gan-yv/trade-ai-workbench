@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 本地运行产物（模拟事件、数仓落表、知识库索引、报告，不上传）
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.db
+
+# 日志
+logs/
+*.log
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 密钥与本地配置
+.env
+*.secret

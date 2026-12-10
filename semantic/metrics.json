@@ -1,0 +1,77 @@
+{
+  "tables": {
+    "ads_trade_daily": {
+      "description": "每日交易指标宽表，一行一天",
+      "columns": {
+        "event_date": "日期 YYYY-MM-DD",
+        "gmv": "当日支付金额合计（元）",
+        "uv": "当日独立访客数",
+        "pv": "当日浏览事件数",
+        "view_count": "浏览数",
+        "click_count": "点击数",
+        "add_cart_count": "加购数",
+        "order_count": "下单数",
+        "pay_count": "支付数",
+        "order_amount": "下单金额（元）",
+        "order_conversion": "下单转化率=order_count/view_count",
+        "pay_conversion": "支付转化率=pay_count/view_count"
+      }
+    },
+    "dws_trade_channel_daily": {
+      "description": "按天+渠道的交易汇总",
+      "columns": {
+        "event_date": "日期",
+        "channel": "渠道(app/web/h5/miniprogram)",
+        "view_count": "浏览数",
+        "uv": "独立访客数",
+        "order_count": "下单数",
+        "pay_count": "支付数",
+        "gmv": "支付金额合计（元）"
+      }
+    },
+    "dws_trade_category_daily": {
+      "description": "按天+类目的交易汇总，用于异动归因下钻",
+      "columns": {
+        "event_date": "日期",
+        "category_id": "类目ID(cat_001~cat_020)",
+        "order_count": "下单数",
+        "pay_count": "支付数",
+        "gmv": "支付金额合计（元）"
+      }
+    },
+    "funnel": {
+      "description": "全量行为漏斗计数",
+      "columns": {
+        "stage": "环节(view/click/add_cart/order/pay)",
+        "cnt": "数量"
+      }
+    },
+    "retention_d1": {
+      "description": "次日留存",
+      "columns": {
+        "event_date": "日期",
+        "uv": "当日活跃用户数",
+        "next_day_uv": "次日仍活跃用户数",
+        "retention_rate": "次日留存率"
+      }
+    },
+    "repurchase": {
+      "description": "复购指标（单行）",
+      "columns": {
+        "paying_users": "支付用户数",
+        "repurchase_users": "复购用户数",
+        "repurchase_rate": "复购率"
+      }
+    }
+  },
+  "metrics": {
+    "gmv": {"name": "GMV", "aliases": ["成交总额", "支付金额", "销售额"], "definition": "支付事件金额合计，多日聚合用 SUM(gmv)"},
+    "uv": {"name": "UV", "aliases": ["独立访客", "访客数"], "definition": "独立访客数，单日取 uv"},
+    "pv": {"name": "PV", "aliases": ["浏览量"], "definition": "浏览事件数，取 pv 或 view_count"},
+    "order_count": {"name": "下单数", "aliases": ["订单数", "下单量"], "definition": "下单事件数 order_count"},
+    "pay_count": {"name": "支付数", "aliases": ["支付订单数", "支付量"], "definition": "支付事件数 pay_count"},
+    "conversion": {"name": "转化率", "aliases": ["支付转化率", "下单转化率"], "definition": "支付转化率=pay_conversion=pay_count/view_count；下单转化率=order_conversion"},
+    "retention": {"name": "次日留存率", "aliases": ["留存率", "次日留存"], "definition": "retention_d1.retention_rate"},
+    "repurchase": {"name": "复购率", "aliases": ["复购"], "definition": "repurchase.repurchase_rate"}
+  }
+}
