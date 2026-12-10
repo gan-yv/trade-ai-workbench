@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Generate events (small demo)
+        run: python data_generator/generate_events.py --events 10000 --users 3000 --products 200 --days 7 --out data/events/events.jsonl
+      - name: Build warehouse + reconcile + catalog + RAG
+        run: python -m workbench.cli build
+      - name: Anomaly detection
+        run: python -m workbench.cli anomaly
+      - name: Generate daily report
+        run: python -m workbench.cli report
+      - name: Security boundary check
+        run: python -m workbench.cli security
